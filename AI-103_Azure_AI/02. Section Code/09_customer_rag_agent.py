@@ -4,7 +4,7 @@ from azure.identity import InteractiveBrowserCredential
 credential = InteractiveBrowserCredential(
     tenant_id="dd0b5b86-1da9-452d-9611-8ac84434832c"
 )
-####################################################################################s
+####################################################################################
 
 
 

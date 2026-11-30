@@ -1,5 +1,7 @@
 
 ####################################################################################
+import os
+from azure.core.credentials import AzureKeyCredential
 from azure.identity import InteractiveBrowserCredential
 credential = InteractiveBrowserCredential(
     tenant_id="dd0b5b86-1da9-452d-9611-8ac84434832c"
@@ -26,7 +28,8 @@ search_client = SearchClient(
     index_name="rag-1796053371788",
 
     #credential=DefaultAzureCredential(),
-    credential=credential,
+    #credential=credential,
+    credential=AzureKeyCredential(os.environ["AZURE_SEARCH_API_KEY"]),
 )
 
 results = search_client.search(

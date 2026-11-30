@@ -1,3 +1,15 @@
+
+####################################################################################
+from azure.identity import InteractiveBrowserCredential
+credential = InteractiveBrowserCredential(
+    tenant_id="dd0b5b86-1da9-452d-9611-8ac84434832c"
+)
+####################################################################################
+
+
+
+
+
 from azure.identity import DefaultAzureCredential
 from azure.ai.projects import AIProjectClient
 from azure.search.documents import SearchClient
@@ -10,7 +22,8 @@ AGENT_NAME = "cloudxeus-support-rag-agent"
 
 project = AIProjectClient(
     endpoint=PROJECT_ENDPOINT,
-    credential=DefaultAzureCredential()
+    #credential=DefaultAzureCredential()
+    credential=credential
 )
 
 openai_client = project.get_openai_client()
