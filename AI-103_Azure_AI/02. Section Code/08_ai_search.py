@@ -28,8 +28,8 @@ search_client = SearchClient(
     index_name="rag-1796053371788",
 
     #credential=DefaultAzureCredential(),
-    #credential=credential,
-    credential=AzureKeyCredential(os.environ["AZURE_SEARCH_API_KEY"]),
+    credential=credential,
+    #credential=AzureKeyCredential(os.environ["AZURE_SEARCH_API_KEY"]),
 )
 
 results = search_client.search(
