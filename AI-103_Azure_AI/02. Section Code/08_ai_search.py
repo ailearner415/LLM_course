@@ -1,11 +1,29 @@
 
+
 ####################################################################################
+
+# Use Query API Key (AZURE_SEARCH-API_KEY) from .env for Credential.
+#   Use this API key (Query Key) method if you want to query RAG
+#   Use this Interactive Browser Login method if you want to create an agent in Azure.
 import os
+from dotenv import load_dotenv
 from azure.core.credentials import AzureKeyCredential
-from azure.identity import InteractiveBrowserCredential
-credential = InteractiveBrowserCredential(
-    tenant_id="dd0b5b86-1da9-452d-9611-8ac84434832c"
-)
+# Load variables from .env into os.environ
+load_dotenv()
+my_azure_search_api_key_query_key = os.getenv("AZURE_SEARCH_API_KEY")
+if not my_azure_search_api_key_query_key:
+  raise ValueError("AZURE_SEARCH_API_KEY was not found in .env or environment variables.")
+credential = AzureKeyCredential(my_azure_search_api_key_query_key)
+
+
+# # Use Interactiv Browser Login
+# #   Use this Interactive Browser Login method if you want to create an agent in Azure.
+# #   Use the API key (Query Key) if you want to query RAG
+# from azure.identity import InteractiveBrowserCredential
+# credential = InteractiveBrowserCredential(
+#     tenant_id="dd0b5b86-1da9-452d-9611-8ac84434832c"
+# )
+
 ####################################################################################s
 
 
@@ -29,7 +47,6 @@ search_client = SearchClient(
 
     #credential=DefaultAzureCredential(),
     credential=credential,
-    #credential=AzureKeyCredential(os.environ["AZURE_SEARCH_API_KEY"]),
 )
 
 results = search_client.search(

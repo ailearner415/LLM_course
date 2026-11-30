@@ -1,10 +1,30 @@
+####################################################################################
 
-####################################################################################
+# Use Query API Key (AZURE_SEARCH-API_KEY) from .env for Credential.
+#   Use this API key (Query Key) method if you want to query RAG
+#   Use this Interactive Browser Login method if you want to create an agent in Azure.
+import os
+from dotenv import load_dotenv
+from azure.core.credentials import AzureKeyCredential
+# Load variables from .env into os.environ
+load_dotenv()
+my_azure_search_api_key_query_key = os.getenv("AZURE_SEARCH_API_KEY")
+if not my_azure_search_api_key_query_key:
+  raise ValueError("AZURE_SEARCH_API_KEY was not found in .env or environment variables.")
+credential = AzureKeyCredential(my_azure_search_api_key_query_key)
+
+
+# # Use Interactiv Browser Login
+# #   Use this Interactive Browser Login method if you want to create an agent in Azure.
+# #   Use the API key (Query Key) if you want to query RAG
+# from azure.identity import InteractiveBrowserCredential
+# credential = InteractiveBrowserCredential(
+#     tenant_id="dd0b5b86-1da9-452d-9611-8ac84434832c"
+# )
+
 from azure.identity import InteractiveBrowserCredential
-credential = InteractiveBrowserCredential(
-    tenant_id="dd0b5b86-1da9-452d-9611-8ac84434832c"
-)
-####################################################################################
+
+####################################################################################s
 
 
 
@@ -15,23 +35,43 @@ from azure.ai.projects import AIProjectClient
 from azure.search.documents import SearchClient
 from azure.search.documents.models import VectorizableTextQuery
 
-PROJECT_ENDPOINT = "https://foundry-dev-eus-01.services.ai.azure.com/api/projects/ai-103-project"
-SEARCH_ENDPOINT = "https://cloudxeus-search01.search.windows.net"
-INDEX_NAME = "rag-1782198581571"
-AGENT_NAME = "cloudxeus-support-rag-agent"
+#PROJECT_ENDPOINT = "https://foundry-dev-eus-01.services.ai.azure.com/api/projects/ai-103-project"
+PROJECT_ENDPOINT="https://ailearner-foundry-dev-eus-01.services.ai.azure.com/api/projects/ai-103-project"
+#SEARCH_ENDPOINT = "https://cloudxeus-search01.search.windows.net"
+SEARCH_ENDPOINT = "https://ailearner-search.search.windows.net"
+#INDEX_NAME = "rag-1782198581571"
+INDEX_NAME = "rag-1796053371788"
+AGENT_NAME = "cloudxeus-support-rag-agent"    # This is created in 09_customer_rag_agent.py
 
 project = AIProjectClient(
     endpoint=PROJECT_ENDPOINT,
     #credential=DefaultAzureCredential()
-    credential=credential
+    credential=InteractiveBrowserCredential(     # We use interactive login here
+        tenant_id="dd0b5b86-1da9-452d-9611-8ac84434832c"
+    )
 )
 
 openai_client = project.get_openai_client()
 
+
+
+# # This code does Not Work. Cannot reference foundry agent later. 
+# from openai import AzureOpenAI
+# openai_client = AzureOpenAI(
+#     api_key=os.getenv("AZURE_OPENAI_API_KEY"),
+#     azure_endpoint="https://ailearner-foundry-dev-eus-01.openai.azure.com/openai/v1",
+#     api_version="2024-10-21"
+# )
+
+
+
+
+
 search_client = SearchClient(
     endpoint=SEARCH_ENDPOINT,
     index_name=INDEX_NAME,
-    credential=DefaultAzureCredential(),
+    #credential=DefaultAzureCredential(),
+    credential=credential,                      # We use API here.
 )
 
 
