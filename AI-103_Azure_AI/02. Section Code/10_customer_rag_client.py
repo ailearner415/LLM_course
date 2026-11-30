@@ -78,16 +78,16 @@ search_client = SearchClient(
 def ask(question):
     # Step 1: Retrieve grounding data from Azure AI Search
     results = search_client.search(
-        search_text=question,
+        search_text=question,              # Keyword search part of the hybird search. Removing this line will omit the keyword text search
         vector_queries=[
             VectorizableTextQuery(
-                text=question,
-                k_nearest_neighbors=3,
+                text=question,             # Vector search part of the hybird search.
+                k_nearest_neighbors=3,     # Limit only the results from vector search. But together with keyword search, it may return more than 3 results
                 fields="text_vector",
             )
         ],
         select=["chunk", "title", "parent_id"],
-        top=3,
+        top=3,   # This ensures only Top 3 results are returned from the hybird search (Keyword search + vector search)
     )
 
     # Step 2: Convert search results into source text
