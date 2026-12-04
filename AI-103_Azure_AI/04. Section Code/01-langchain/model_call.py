@@ -34,7 +34,6 @@ deployment_name="gpt-6-luna"
 api_key=my_ms_gpt_6_luna_api_key
 
 
-https://ailearner-foundry-dev-eus-01.services.ai.azure.com/api/projects/ai-103-project/openai/v1/responses
 
 
 client=ChatOpenAI(
