@@ -1,10 +1,43 @@
+###############################  MS Foundry API Key  ################################
+import os
+from dotenv import load_dotenv
+# Load variables from .env into os.environ
+load_dotenv()
+my_ms_gpt_6_luna_api_key = os.getenv("MS_GPT_6_LUNA_API_KEY")
+if not my_ms_gpt_6_luna_api_key:
+  raise ValueError("OPENAI_API_KEY was not found in .env or environment variables.")
+my_endpoint="https://ailearner-foundry-dev-eus-01.services.ai.azure.com/openai/v1"
+# Code Block End - Finish getting OpenAI API key.
+#
+# You can reference api key using the following variable 
+#            my_api_key
+#
+# To get your Azure Foundry Endpoint and Key
+#   ai.azure.com -> Models -> Click your model (gpt-6-luna) -> Click the Key icon
+#        -> a. Copy the Endpoint and remove "api/projects/your-project/"  and remove "/responses" form URL.
+#           b. Copy the api Key
+####################################################################################
+
+
+
+
 from langchain_openai import ChatOpenAI
 from langchain.tools import tool
 from langchain.agents import create_agent
 
-endpoint="https://foundry-dev-eus-01.services.ai.azure.com/openai/v1"
-deployment_name="gpt-5.4"
-api_key=""
+# endpoint="https://foundry-dev-eus-01.services.ai.azure.com/openai/v1"
+# deployment_name="gpt-5.4"
+# api_key=""
+
+
+
+endpoint=my_endpoint
+deployment_name="gpt-6-luna"
+api_key=my_ms_gpt_6_luna_api_key
+
+
+
+
 
 model=ChatOpenAI(
     base_url=endpoint,
