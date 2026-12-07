@@ -75,7 +75,7 @@ agent=create_agent(
 response=agent.invoke(
     {
     "messages": [{"role": "user", "content": "What is the status of order ORD-002 and how many units of PRD-A1 do we have?"}]
-}
+    }
 )
 
 print(response["messages"][-1].content)
