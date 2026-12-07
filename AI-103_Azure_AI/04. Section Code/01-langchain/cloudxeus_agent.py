@@ -78,4 +78,9 @@ response=agent.invoke(
     }
 )
 
-print(response["messages"][-1].content)
+#print(response["messages"][-1].content)
+print(response["messages"][-1].content[0]["text"])
+    # response["messages"][0]   -  User message
+    # response["messages"][1]   -  Tool call
+    # response["messages"][-1]  -  Final answer
+    # response["messages"][-2]  -  Tool result
