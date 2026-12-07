@@ -29,8 +29,6 @@ from langchain.agents import create_agent
 # deployment_name="gpt-5.4"
 # api_key=""
 
-
-
 endpoint=my_endpoint
 deployment_name="gpt-6-luna"
 api_key=my_ms_gpt_6_luna_api_key
