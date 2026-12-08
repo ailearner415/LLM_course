@@ -154,5 +154,6 @@ for question in questions:
     result = graph.invoke({
         "messages": [{"role": "user", "content": question}]
     })
-    print(f"Answer: {result['messages'][-1].content}")
+    #print(f"Answer: {result['messages'][-1].content}")
+    print(f"Answer: {result['messages'][-1].content[0]["text"]}")
     print("-" * 60)
