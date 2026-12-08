@@ -1,3 +1,22 @@
+##############################  OpenAI API Key  ####################################
+# We need this code block to get OpenAI API key from .env
+import os
+from dotenv import load_dotenv
+# Load variables from .env into os.environ
+load_dotenv()
+my_api_key = os.getenv("OPENAI_API_KEY")
+if not my_api_key:
+  raise ValueError("OPENAI_API_KEY was not found in .env or environment variables.")
+my_endpoint = "https://api.openai.com/v1"
+# Code Block End - Finish getting OpenAI API key.
+# You can reference api key using the following variable 
+#            my_api_key
+####################################################################################
+
+
+
+
+
 # pip install langchain-community faiss-cpu pypdf
 # pip install langchain-text-splitters
 from langchain_community.document_loaders import PyPDFLoader
@@ -9,9 +28,16 @@ from langchain.tools import tool
 from langgraph.graph import StateGraph, MessagesState, START, END
 from langgraph.prebuilt import ToolNode
 
-endpoint="https://foundry-dev-eus-01.services.ai.azure.com/openai/v1"
-deployment_name="gpt-5.4"
-api_key=""
+# endpoint="https://foundry-dev-eus-01.services.ai.azure.com/openai/v1"
+# deployment_name="gpt-5.4"
+# api_key=""
+
+endpoint=my_endpoint
+deployment_name="gpt-6-luna"
+api_key=my_api_key
+
+
+
 
 model=ChatOpenAI(
     base_url=endpoint,
