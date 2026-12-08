@@ -74,7 +74,22 @@ embeddings = OpenAIEmbeddings(
 )
 
 vector_store = FAISS.from_documents(chunks, embeddings)
+    # This creates a in-memory vector database. 
+    # If you want persistent vector database, you must save it using save_local()
+    # embeddings here is a embedding function passed as a second parameter
 print("Vector store ready.")
+
+
+# # Save the vector database
+# vector_store.save_local("faiss_index")
+
+# # Reload the vector database
+# vector_store = FAISS.load_local(
+#     "faiss_index",
+#     embeddings,
+#     allow_dangerous_deserialization=True
+# )
+
 
 @tool
 def search_cloudxeus_policies(query: str) -> str:
