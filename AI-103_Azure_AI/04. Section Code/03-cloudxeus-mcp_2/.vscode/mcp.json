@@ -1,8 +1,11 @@
 {
-    "servers": {
-        "03-cloudxeus-mcp_2-local-server": {
-            "type": "http",
-            "url": "http://localhost:7071/runtime/webhooks/mcp"
-        }
+  "servers": {
+    "03-cloudxeus-mcp_2-local-server": {
+      "type": "stdio",
+      "command": "infinity-mcp-protect",
+      "args": [
+        "http://localhost:7071/runtime/webhooks/mcp"
+      ]
     }
+  }
 }
