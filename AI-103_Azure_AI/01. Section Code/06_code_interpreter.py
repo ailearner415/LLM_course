@@ -1,5 +1,5 @@
 
-####################################################################################
+################################  Open AI API Key  #################################
 # We need this code block to get OpenAI API key from .env
 import os
 from dotenv import load_dotenv
@@ -8,6 +8,7 @@ load_dotenv()
 my_api_key = os.getenv("OPENAI_API_KEY")
 if not my_api_key:
   raise ValueError("OPENAI_API_KEY was not found in .env or environment variables.")
+my_endpoint = "https://api.openai.com/v1"
 # Code Block End - Finish getting OpenAI API key.
 # You can reference api key using the following variable 
 #            my_api_key

@@ -12,7 +12,8 @@ import json
 from helpdesk_functions import run_local_function
 
 #PROJECT_ENDPOINT = "https://foundry-dev-eus-01.services.ai.azure.com/api/projects/ai-103-project"
-PROJECT_ENDPOINT="https://ailearner-foundry-dev-eus-01.services.ai.azure.com/api/projects/ai-103-project"
+#PROJECT_ENDPOINT="https://ailearner-foundry-dev-eus-01.services.ai.azure.com/api/projects/ai-103-project"
+PROJECT_ENDPOINT="https://ailearner-foundry-dev-eus-02.services.ai.azure.com/api/projects/rg-ai103-proj"
 
 project = AIProjectClient(
     endpoint=PROJECT_ENDPOINT,

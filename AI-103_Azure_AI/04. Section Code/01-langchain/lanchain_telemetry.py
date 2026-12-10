@@ -6,7 +6,8 @@ load_dotenv()
 my_ms_gpt_6_luna_api_key = os.getenv("MS_GPT_6_LUNA_API_KEY")
 if not my_ms_gpt_6_luna_api_key:
   raise ValueError("OPENAI_API_KEY was not found in .env or environment variables.")
-my_endpoint="https://ailearner-foundry-dev-eus-01.services.ai.azure.com/openai/v1"
+#my_endpoint="https://ailearner-foundry-dev-eus-01.services.ai.azure.com/openai/v1"
+my_endpoint="https://ailearner-foundry-dev-eus-02.services.ai.azure.com/openai/v1"
 # Code Block End - Finish getting OpenAI API key.
 #
 # You can reference api key using the following variable 
