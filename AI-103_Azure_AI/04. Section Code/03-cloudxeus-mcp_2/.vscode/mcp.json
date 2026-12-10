@@ -6,6 +6,26 @@
       "args": [
         "http://localhost:7071/runtime/webhooks/mcp"
       ]
+    },
+    "mcp-server-3000-ailearner415-remote-server": {
+      "type": "stdio",
+      "command": "infinity-mcp-protect",
+      "args": [
+        "https://mcp-server-3000-ailearner415-g8gydqa3awamf8bf.eastus-01.azurewebsites.net/runtime/webhooks/mcp",
+        "--cp-mcp-header",
+        "x-functions-key:${input:mcp-server-3000-ailearner415McpHostKey}"
+      ]
     }
-  }
+  },
+  "inputs": [
+    {
+      "type": "command",
+      "id": "mcp-server-3000-ailearner415McpHostKey",
+      "command": "azureFunctions.getMcpHostKey",
+      "args": {
+        "resourceId": "/subscriptions/f4194fb5-403f-4ffc-8138-f4eae54512de/resourceGroups/rg-ai103/providers/Microsoft.Web/sites/mcp-server-3000-ailearner415",
+        "projectType": "McpExtensionServer"
+      }
+    }
+  ]
 }
