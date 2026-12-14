@@ -2352,7 +2352,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "azure-ai-contentsafety", specifier = ">=1.1.0b1" },
+    { name = "azure-ai-contentsafety", specifier = "<2.0.0" },
     { name = "azure-ai-projects", specifier = ">=2.11.0" },
     { name = "azure-functions", specifier = ">=1.26.0" },
     { name = "azure-identity", specifier = ">=1.27.0" },
