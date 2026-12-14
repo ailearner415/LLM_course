@@ -2306,6 +2306,7 @@ name = "llm-course"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "azure-ai-contentsafety" },
     { name = "azure-ai-projects" },
     { name = "azure-functions", version = "1.26.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
     { name = "azure-functions", version = "2.4.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
@@ -2351,6 +2352,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "azure-ai-contentsafety", specifier = ">=1.1.0b1" },
     { name = "azure-ai-projects", specifier = ">=2.11.0" },
     { name = "azure-functions", specifier = ">=1.26.0" },
     { name = "azure-identity", specifier = ">=1.27.0" },
