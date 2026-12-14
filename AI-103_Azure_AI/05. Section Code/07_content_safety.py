@@ -50,7 +50,7 @@ from azure.ai.contentsafety.models import AnalyzeImageOptions, ImageData
 # CONTENT_SAFETY_ENDPOINT = "https://content-safety-dev-eus-01.cognitiveservices.azure.com/"
 # CONTENT_SAFETY_KEY=""
 
-CONTENT_SAFETY_ENDPOINT = my_content_safety_endpoint
+CONTENT_SAFETY_ENDPOINT = "https://content-safety-dev-eus-01-ailearner415.cognitiveservices.azure.com/"
 CONTENT_SAFETY_KEY=my_content_safety_api_key 
 
 
@@ -58,7 +58,8 @@ CONTENT_SAFETY_KEY=my_content_safety_api_key
 
 content_safety_client = ContentSafetyClient(
     endpoint=CONTENT_SAFETY_ENDPOINT,
-    credential=AzureKeyCredential(CONTENT_SAFETY_KEY)
+    credential=AzureKeyCredential(CONTENT_SAFETY_KEY),
+    api_version="2023-10-01"
 )
 IMAGE_PATH = "support.png"
 
