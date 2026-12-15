@@ -16,11 +16,12 @@ my_content_safety_api_key = os.getenv("MS_CONTENT_SAFETY_API_KEY")
 if not my_content_safety_api_key:
     raise ValueError("MS_CONTENT_SAFETY_API_KEY was not found in .env or environment variables.")
 my_azure_language_endpoint = os.getenv("MS_AZURE_LANGUAGE_ENDPOINT")
-if not my_content_safety_endpoint:
+if not my_azure_language_endpoint:
     raise ValueError("MS_AZURE_LANGUAGE_ENDPOINT was not found in .env or environment variables.")
 my_azure_language_api_key = os.getenv("MS_AZURE_LANGUAGE_API_KEY")
-if not my_content_safety_api_key:
+if not my_azure_language_api_key:
     raise ValueError("MS_AZURE_LANGUAGE_API_KEY was not found in .env or environment variables.")
+my_azure_language_test_pii_redaction_endpoint = os.getenv("MS_AZURE_LANGUAGE_TEXT_PII_REDACTION_ENDPOINT")
 # Code Block End - Finish getting OpenAI API key.
 #
 # You can reference api key using the following variable 
@@ -29,7 +30,7 @@ if not my_content_safety_api_key:
 #            my_content_safety_endpoint
 #            my_content_safety_api_key
 #            my_azure_language_endpoint
-#            my_azure_language_api_key
+#            my_azure_language_api_key 
 #
 # To get your Azure Foundry Endpoint and Key
 #   ai.azure.com -> Models -> Click your model (gpt-6-luna) -> Click the Key icon
