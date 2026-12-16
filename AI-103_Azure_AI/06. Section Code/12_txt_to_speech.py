@@ -92,7 +92,6 @@ speech_config=speechsdk.SpeechConfig(
 
 
 
-
 speech_config.speech_synthesis_voice_name="en-US-JennyNeural"
 
 audio_output=speechsdk.audio.AudioOutputConfig(
