@@ -76,8 +76,9 @@ from mcp.client.streamable_http import streamable_http_client
 
 
 LANGUAGE_MCP_URL = my_azure_language_in_foundry_tools_endpoint
+    # This is the Language resource endpoint
 SUBSCRIPTION_KEY = my_azure_language_in_foundry_tools_api_key
-
+    # This is the Language resource api
 
 
 
