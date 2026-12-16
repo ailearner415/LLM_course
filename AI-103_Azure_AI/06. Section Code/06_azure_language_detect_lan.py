@@ -36,11 +36,18 @@ my_azure_language_test_pii_redaction_endpoint = os.getenv("MS_AZURE_LANGUAGE_TEX
 #   ai.azure.com -> Models -> Click your model (gpt-6-luna) -> Click the Key icon
 #        -> a. Copy the Endpoint and remove "api/projects/your-project/"  and remove "/responses" form URL.
 #           b. Copy the api Key
-# To
+# To get Azure AI Content Safety Endpoint and Key
 #   portal.azure.com -> All resources 
 #        -> Your Azure AI Content Safety resource (content-safety-dev-eus-01-ailearner415) 
 #        -> Endpoint -> Click “Click here to manager keys”
 #        -> Copy the Endpoint and API Key
+#
+# To get Azure Language Endpoint and Key. (You don't need to create any resource)
+#   ai.azure.com -> Services -> Language -> Language Detection 
+#
+# To get Language Resource API (You must creat this resource first. For Agent and MCP)
+#   portal.azure.com -> All resources -> Your Language resource (language-dev-eus-01-ailearner415)
+#  
 ####################################################################################
 
 
@@ -58,7 +65,6 @@ from azure.core.credentials import AzureKeyCredential
 #     endpoint=endpoint ,
 #     credential=AzureKeyCredential(api_key),
 # )
-
 
 
 
