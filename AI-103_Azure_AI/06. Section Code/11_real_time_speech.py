@@ -83,10 +83,13 @@ import time
 #     endpoint=endpoint
 # )
 
+
 speech_config=speechsdk.SpeechConfig(
     subscription=my_foundry_api_key,    # Note that Azure Speech use same API as Foundry Resource API
     endpoint=my_azure_speech_endpoint   # Using Azure Speech endpoint
 )
+
+
 
 
 
