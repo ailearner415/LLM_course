@@ -11,6 +11,7 @@ dependencies = [
     "azure-ai-contentsafety<2.0.0",
     "azure-ai-projects>=2.11.0",
     "azure-ai-textanalytics>=5.4.0",
+    "azure-ai-transcription>=1.0.0",
     "azure-functions>=1.26.0",
     "azure-identity>=1.27.0",
     "azure-search-documents>=12.1.0",

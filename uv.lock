@@ -389,6 +389,20 @@ wheels = [
 ]
 
 [[package]]
+name = "azure-ai-transcription"
+version = "1.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "azure-core" },
+    { name = "isodate" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/98/d5/3bf7022de372433c173b5dafd5fb1c88347758589058bc4a32c100d32ec9/azure_ai_transcription-1.0.0.tar.gz", hash = "sha256:90015d325f5fd5138fa2e9a8334dad50890be317f2082537d74cc675ae22e52d", size = 66910, upload-time = "2026-05-18T21:29:07.486Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ad/f6/456c2d2febf1369a79a5c5048912cf66fe4569a7e74687e528b00b40ad82/azure_ai_transcription-1.0.0-py3-none-any.whl", hash = "sha256:5b4c9775db8c154828c790dff17b393d42b5679c6fc05de8e1d4e7532398dd60", size = 62552, upload-time = "2026-05-18T21:29:08.926Z" },
+]
+
+[[package]]
 name = "azure-common"
 version = "1.1.28"
 source = { registry = "https://pypi.org/simple" }
@@ -2333,6 +2347,7 @@ dependencies = [
     { name = "azure-ai-contentsafety" },
     { name = "azure-ai-projects" },
     { name = "azure-ai-textanalytics" },
+    { name = "azure-ai-transcription" },
     { name = "azure-functions", version = "1.26.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
     { name = "azure-functions", version = "2.4.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
     { name = "azure-identity" },
@@ -2381,6 +2396,7 @@ requires-dist = [
     { name = "azure-ai-contentsafety", specifier = "<2.0.0" },
     { name = "azure-ai-projects", specifier = ">=2.11.0" },
     { name = "azure-ai-textanalytics", specifier = ">=5.4.0" },
+    { name = "azure-ai-transcription", specifier = ">=1.0.0" },
     { name = "azure-functions", specifier = ">=1.26.0" },
     { name = "azure-identity", specifier = ">=1.27.0" },
     { name = "azure-search-documents", specifier = ">=12.1.0" },
